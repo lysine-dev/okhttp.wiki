@@ -1,3 +1,7 @@
+This document describes the concurrency considerations for http/2 connections and the connection pool within OkHttp.
+
+## HTTP/2 Connections
+
 The HttpURLConnection API is a blocking API. You make a blocking write to send a request, and a blocking read to receive the response.
 
 #### Blocking APIs
@@ -59,3 +63,33 @@ Socket writes are guarded by the Http2Writer. Only one stream can write at a tim
 You're allowed to take the Http2Connection lock while holding the Http2Writer lock. But not vice-versa. Because taking the Http2Writer lock can block.
 
 This is necessary for bookkeeping when creating new streams. Correct framing requires that stream IDs are sequential on the socket, so we need to bundle assigning the ID with sending the `SYN_STREAM` frame.
+
+## Connection Pool
+
+### Background
+
+A primary responsibility for any HTTP client is to efficiently manage network connections. Creating and establishing new connections require a fair amount of overhead and added latency. OkHttp will make every effort to reuse existing connections to avoid this overhead and added latency.
+
+Every OkHttpClient uses a connection pool. Its job is to maintain a reference to all open connections. When an HTTP request is started, OkHttp will attempt to reuse an existing connection from the pool. If there are no existing connections, a new one is created and put into the connection pool. For http/2, the connection can be reused immediately. For http/1, the request must be completed before it can be reused.
+
+Since HTTP requests frequently happen in parallel, the connection pool implementation must be thread-safe.
+
+### ConnectionPool, RealConnection, and StreamAllocation
+
+The primary classes involved with establishing, sharing and terminating connections are ConnectionPool, RealConnection and StreamAllocation.
+
+**ConnectionPool**: Manages reuse of HTTP and HTTP/2 connections for reduced latency. Every OkHttpClient has one, and its lifetime spans the lifetime of the OkHttpClient.
+
+**RealConnection**: The socket and streams of an HTTP and HTTP/2 connection. These are created on demand to fulfill HTTP requests. They may be reused for many HTTP request/response exchanges. Their lifetime is typically shorter than ConnectionPool.
+
+**StreamAllocation**: Coordinates the relationship between connections, streams and calls. These are created for a single HTTP request/response exchange. Their lifetime is typically shorter than RealConnection.
+
+### Locks
+
+A single lock is used to synchronize and guard the state of ConnectionPool, RealConnection and StreamAllocation.
+
+### ConnectionPool
+
+The fields in ConnectionPool, RealConnection and StreamAllocation are all guarded by the connection pool instance. This lock is never held while doing I/O (even closing a socket) to prevent contention.
+
+A single lock is preferred to avoid deadlock scenarios and the added overhead of aggregate lock/unlock that would occur if multiple locks were used.
