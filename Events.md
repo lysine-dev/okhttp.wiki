@@ -219,6 +219,7 @@ class MetricsEventListener extends EventListener {
 
   ...
 }
+```
 
 ### Events with Failures
 
