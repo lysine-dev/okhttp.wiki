@@ -1,6 +1,6 @@
 Events allow you to capture metrics on your application’s HTTP calls. Use events to monitor:
 
- * The size and frequency of the HTTP calls your application makes. If you’re making too many requests, or your requests are too large, you should know about it!
+ * The size and frequency of the HTTP calls your application makes. If you’re making too many calls, or your calls are too large, you should know about it!
  * The performance of these calls on the underlying network. If the network’s performance isn’t sufficient, you need to either improve the network or use less of it.
 
 ### Warning: This is a non-final API.
@@ -68,7 +68,7 @@ try (Response response = client.newCall(request).execute()) {
 }
 ```
 
-And the listener prints the corresponding events!
+And the listener prints the corresponding events:
 
 ```
 REQUEST 1 (new connection)
@@ -105,9 +105,9 @@ Notice how no connect events are fired for the second call. It reused the connec
 
 ### EventListener.Factory
 
-In the preceding example we used a field, `callStartNanos`, to track the elapsed time of each event. This is handy, but it won’t work if multiple calls are executing concurrently. To accommodate this, you can use a `Factory` to create a new `EventListener` instance for each `Call`. This allows each event listener to track call-specific state.
+In the preceding example we used a field, `callStartNanos`, to track the elapsed time of each event. This is handy, but it won’t work if multiple calls are executing concurrently. To accommodate this, use a `Factory` to create a new `EventListener` instance for each `Call`. This allows each listener to keep call-specific state.
 
-This [sample factory](https://github.com/square/okhttp/blob/master/samples/guide/src/main/java/okhttp3/recipes/PrintEvents.java) creates a unique ID for each call, and uses that ID to differentiate calls in log messages.
+This [sample factory](https://github.com/square/okhttp/blob/master/samples/guide/src/main/java/okhttp3/recipes/PrintEvents.java) creates a unique ID for each call and uses that ID to differentiate calls in log messages.
 
 ```
 class PrintingEventListener extends EventListener {
@@ -164,7 +164,7 @@ client.newCall(newYorkTimesRequest).enqueue(new Callback() {
 });
 ```
 
-Running this race from my home WiFi I see the Times call (`0002`) completes just slightly sooner than the Post (`0001`):
+Running this race over home WiFi shows the Times (`0002`) completes just slightly sooner than the Post (`0001`):
 
 ```
 0001 https://www.washingtonpost.com/
@@ -203,7 +203,7 @@ Running this race from my home WiFi I see the Times call (`0002`) completes just
 0001 0.624 callEnd
 ```
 
-The `EventListener.Factory` also makes it possible to gather metrics on only a sample of your calls. This one captures metrics on a random 10% of calls:
+The `EventListener.Factory` also makes it possible to limit metrics to a subset of calls. This one captures metrics on a random 10%:
 
 ```
 class MetricsEventListener extends EventListener {
@@ -222,15 +222,15 @@ class MetricsEventListener extends EventListener {
 
 ### Events with Failures
 
-When an operation fails, a failure method is called. This is `connectFailed()` for failures while building a connection to the server, and `callFailed()` when the HTTP call fails permanently.
+When an operation fails, a failure method is called. This is `connectFailed()` for failures while building a connection to the server, and `callFailed()` when the HTTP call fails permanently. When a failure happens it is possible that a `start` event won’t have a corresponding `end` event.
 
 ![Events Diagram](https://raw.githubusercontent.com/wiki/square/okhttp/events_with_failures@2x.png)
 
 ### Events with Retries and Follow-Ups
 
-OkHttp is resilient and can automatically recover from certain connectivity failures. In this case, the `connectFailed()` event is not terminal and not followed by `callFailed()`. Event listeners will receive multiple events for the same call when retries are attempted.
+OkHttp is resilient and can automatically recover from some connectivity failures. In this case, the `connectFailed()` event is not terminal and not followed by `callFailed()`. Event listeners will receive multiple events of the same type when retries are attempted.
 
-A single HTTP call may trigger follow-up calls to be made to handle authentication challenges, redirects, and HTTP-layer timeouts. In such cases multiple connections, requests, and responses may be attempted. Follow-ups are another reason a single call may trigger multiple events of the same type.
+A single HTTP call may require follow-up requests to be made to handle authentication challenges, redirects, and HTTP-layer timeouts. In such cases multiple connections, requests, and responses may be attempted. Follow-ups are another reason a single call may trigger multiple events of the same type.
 
 ![Events Diagram](https://raw.githubusercontent.com/wiki/square/okhttp/events_with_failures_and_retries@2x.png)
 
