@@ -5,6 +5,7 @@
  * [[Recipes]]
  * [[Interceptors]]
  * [[HTTPS]]
+ * [[Events]]
  * Javadoc
    * [okhttp](http://square.github.io/okhttp/3.x/okhttp/)
    * [okhttp-urlconnection](http://square.github.io/okhttp/3.x/okhttp-urlconnection/)
