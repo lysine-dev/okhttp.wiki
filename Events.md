@@ -15,7 +15,7 @@ Subclass [EventListener](https://square.github.io/okhttp/3.x/okhttp/okhttp3/Even
 
 Here’s a [sample event listener](https://github.com/square/okhttp/blob/master/samples/guide/src/main/java/okhttp3/recipes/PrintEventsNonConcurrent.java) that prints each event with a timestamp.
 
-```
+```java
 class PrintingEventListener extends EventListener {
   private long callStartNanos;
 
@@ -50,7 +50,7 @@ class PrintingEventListener extends EventListener {
 
 We make a couple calls:
 
-```
+```java
 Request request = new Request.Builder()
     .url("https://publicobject.com/helloworld.txt")
     .build();
@@ -109,7 +109,7 @@ In the preceding example we used a field, `callStartNanos`, to track the elapsed
 
 This [sample factory](https://github.com/square/okhttp/blob/master/samples/guide/src/main/java/okhttp3/recipes/PrintEvents.java) creates a unique ID for each call and uses that ID to differentiate calls in log messages.
 
-```
+```java
 class PrintingEventListener extends EventListener {
   public static final Factory FACTORY = new Factory() {
     final AtomicLong nextCallId = new AtomicLong(1L);
@@ -148,7 +148,7 @@ class PrintingEventListener extends EventListener {
 
 We can use this listener to race a pair of concurrent HTTP requests:
 
-```
+```java
 Request washingtonPostRequest = new Request.Builder()
     .url("https://www.washingtonpost.com/")
     .build();
@@ -205,7 +205,7 @@ Running this race over home WiFi shows the Times (`0002`) completes just slightl
 
 The `EventListener.Factory` also makes it possible to limit metrics to a subset of calls. This one captures metrics on a random 10%:
 
-```
+```java
 class MetricsEventListener extends EventListener {
   private static final Factory FACTORY = new Factory() {
     @Override public EventListener create(Call call) {
