@@ -233,4 +233,4 @@ A single HTTP call may require follow-up requests to be made to handle authentic
 
 ### Availability
 
-Events is available as a preview release in OkHttp 3.9. We expect that OkHttp 3.10 or 3.11 will finalize this API. Future releases may introduce new event types; you will need to override the corresponding methods to handle them.
+Events is available as a public API in OkHttp 3.11. Future releases may introduce new event types; you will need to override the corresponding methods to handle them.
