@@ -13,6 +13,7 @@ Here’s some libraries that work nicely with OkHttp.
  * [okhttp-digest](https://github.com/rburgst/okhttp-digest): A digest authenticator for OkHttp.
  * [OkHttp Idling Resource](https://github.com/JakeWharton/okhttp-idling-resource): An Espresso IdlingResource for OkHttp.
  * [okhttp-client-mock](https://github.com/gmazzo/okhttp-client-mock): A simple OKHttp client mock, using a programmable request interceptor.
+ * [OkHttp Profiler](https://plugins.jetbrains.com/plugin/11249-okhttp-profiler): An IntelliJ plugin for monitoring OkHttp calls.
  * [OkReplay](https://github.com/airbnb/okreplay): Record and replay OkHttp network interaction in your tests.
  * [okhttp-signpost](https://github.com/pakerfeldt/okhttp-signpost): OAuth signing with signpost and OkHttp.
  * [okhttp-staleiferror-interceptor](https://github.com/PeelTechnologies/okhttp-staleiferror-interceptor/): serve stale responses when the server isn’t reachable.
