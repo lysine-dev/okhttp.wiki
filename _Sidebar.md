@@ -5,6 +5,7 @@
  * [[Recipes]]
  * [[Interceptors]]
  * [[HTTPS]]
+ * [[TLS Configuration History|TLS-Configuration-History]]
  * [[Events]]
  * Javadoc
    * [okhttp](http://square.github.io/okhttp/3.x/okhttp/)
