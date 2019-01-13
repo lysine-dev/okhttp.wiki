@@ -10,6 +10,7 @@ Here’s some libraries that work nicely with OkHttp.
  * [ModernHttpClient](https://github.com/paulcbetts/ModernHttpClient): Xamarin HTTP API that uses native implementations.
  * ⬜️ [Moshi](https://github.com/square/moshi): A modern JSON library for Android and Java.
  * [Ok2Curl](https://github.com/mrmike/Ok2Curl): Convert OkHttp requests into curl logs.
+ * [OkHttp AWS Signer](https://github.com/babbel/okhttp-aws-signer): AWS V4 signing algorithm for OkHttp requests
  * [okhttp-digest](https://github.com/rburgst/okhttp-digest): A digest authenticator for OkHttp.
  * [OkHttp Idling Resource](https://github.com/JakeWharton/okhttp-idling-resource): An Espresso IdlingResource for OkHttp.
  * [okhttp-client-mock](https://github.com/gmazzo/okhttp-client-mock): A simple OKHttp client mock, using a programmable request interceptor.
