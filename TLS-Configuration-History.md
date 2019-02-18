@@ -4,7 +4,7 @@ changes we've made over time to OkHttp's default TLS options.
 [OkHttp 3.13][OkHttp313]
 ------------------------
 
-_RELEASE DATE TBD_
+_2019-02-04_
 
 Remove TLSv1.1 and TLSv1 from MODERN_TLS. Change COMPATIBLE_TLS to support all TLS versions.
 
