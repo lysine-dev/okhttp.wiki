@@ -1,6 +1,48 @@
 OkHttp tracks the dynamic TLS ecosystem to balance connectivity and security. This page is a log of
 changes we've made over time to OkHttp's default TLS options.
 
+[OkHttp 3.14][OkHttp314]
+------------------------
+
+_RELEASE TBD_
+
+Remove 2 TLSv1.3 cipher suites that are neither available on OkHttp’s host platforms nor enabled in releases of Chrome and Firefox.
+
+##### RESTRICTED_TLS cipher suites
+
+ * TLS_AES_128_GCM_SHA256[¹][tlsv13_only]
+ * TLS_AES_256_GCM_SHA384[¹][tlsv13_only]
+ * TLS_CHACHA20_POLY1305_SHA256[¹][tlsv13_only]
+ * TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+ * TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+ * TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+ * TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+ * TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+ * TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+ * **REMOVED:** ~~TLS_AES_128_CCM_SHA256[¹][tlsv13_only]~~
+ * **REMOVED:** ~~TLS_AES_128_CCM_8_SHA256[¹][tlsv13_only]~~
+
+##### MODERN_TLS / COMPATIBLE_TLS cipher suites
+
+ * TLS_AES_128_GCM_SHA256[¹][tlsv13_only]
+ * TLS_AES_256_GCM_SHA384[¹][tlsv13_only]
+ * TLS_CHACHA20_POLY1305_SHA256[¹][tlsv13_only]
+ * TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+ * TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+ * TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+ * TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+ * TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+ * TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+ * TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA[²][http2_naughty]
+ * TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA[²][http2_naughty]
+ * TLS_RSA_WITH_AES_128_GCM_SHA256[²][http2_naughty]
+ * TLS_RSA_WITH_AES_256_GCM_SHA384[²][http2_naughty]
+ * TLS_RSA_WITH_AES_128_CBC_SHA[²][http2_naughty]
+ * TLS_RSA_WITH_AES_256_CBC_SHA[²][http2_naughty]
+ * TLS_RSA_WITH_3DES_EDE_CBC_SHA[²][http2_naughty]
+ * **REMOVED:** ~~TLS_AES_128_CCM_SHA256[¹][tlsv13_only]~~
+ * **REMOVED:** ~~TLS_AES_128_CCM_8_SHA256[¹][tlsv13_only]~~
+
 [OkHttp 3.13][OkHttp313]
 ------------------------
 
@@ -40,7 +82,7 @@ Added support for TLSv1.3.
  * **NEW:** TLS_AES_256_GCM_SHA384[¹][tlsv13_only]
  * **NEW:** TLS_CHACHA20_POLY1305_SHA256[¹][tlsv13_only]
  * **NEW:** TLS_AES_128_CCM_SHA256[¹][tlsv13_only]
- * **NEW:** TLS_AES_256_CCM_8_SHA256[¹][tlsv13_only]
+ * **NEW:** TLS_AES_128_CCM_8_SHA256[¹][tlsv13_only]
  * TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
  * TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
  * TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
@@ -54,7 +96,7 @@ Added support for TLSv1.3.
  * **NEW:** TLS_AES_256_GCM_SHA384[¹][tlsv13_only]
  * **NEW:** TLS_CHACHA20_POLY1305_SHA256[¹][tlsv13_only]
  * **NEW:** TLS_AES_128_CCM_SHA256[¹][tlsv13_only]
- * **NEW:** TLS_AES_256_CCM_8_SHA256[¹][tlsv13_only]
+ * **NEW:** TLS_AES_128_CCM_8_SHA256[¹][tlsv13_only]
  * TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
  * TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
  * TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
@@ -206,6 +248,7 @@ Cipher suites that are only available with TLSv1.3.
 
 Cipher suites that are [discouraged for use][http2_denylist] with HTTP/2. OkHttp includes them because better suites are not commonly available. For example, none of the better cipher suites listed above shipped with Android 4.4 or Java 7.
 
+ [OkHttp314]: https://github.com/square/okhttp/blob/master/CHANGELOG.md#version-3140
  [OkHttp313]: https://github.com/square/okhttp/blob/master/CHANGELOG.md#version-3130
  [OkHttp312]: https://github.com/square/okhttp/blob/master/CHANGELOG.md#version-3120
  [OkHttp311]: https://github.com/square/okhttp/blob/master/CHANGELOG.md#version-3110
