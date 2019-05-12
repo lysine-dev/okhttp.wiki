@@ -9,8 +9,9 @@
  * [[Events]]
  * Javadoc
    * [okhttp](http://square.github.io/okhttp/3.x/okhttp/)
-   * [okhttp-apache](http://square.github.io/okhttp/3.x/okhttp-apache/)
+   * [okhttp-dnsoverhttps](http://square.github.io/okhttp/3.x/okhttp-dnsoverhttps/)
    * [okhttp-logging-interceptor](http://square.github.io/okhttp/3.x/logging-interceptor/)
+   * [okhttp-sse](http://square.github.io/okhttp/3.x/okhttp-sse/)
    * [okhttp-tls](http://square.github.io/okhttp/3.x/okhttp-tls/)
    * [okhttp-urlconnection](http://square.github.io/okhttp/3.x/okhttp-urlconnection/)
    * [mockwebserver](http://square.github.io/okhttp/3.x/mockwebserver/)
